@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0208" />
+<title>1000 × I LOVE YOU APPU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f6e9ea;
+    --dim:rgba(246,233,234,.62);
+    --rose:#ff4d6d;
+    --rose-deep:#b3122f;
+    --gold:#e9c7a3;
+    --bg:#08010a;
+    --serif:"Playfair Display", "Times New Roman", serif;
+    --body:"Cormorant Garamond", Georgia, serif;
+    --hand:"Caveat", cursive;
+    --ui:"Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{background:#050007;}
+  body{
+    font-family:var(--ui);
+    color:var(--ink);
+    background:#050007;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.scrollable .grain{opacity:.05;}
+  body.scrollable{overflow-y:auto;overflow-x:hidden;}
+  #stage.gone #roseWrap, #stage.gone #dust i, #stage.gone::before{animation-play-state:paused;}
+  body::-webkit-scrollbar{width:9px;}
+  body::-webkit-scrollbar-track{background:#050007;}
+  body::-webkit-scrollbar-thumb{background:rgba(255,90,120,.26);border-radius:9px;}
+  body::-webkit-scrollbar-thumb:hover{background:rgba(255,90,120,.5);}
+  ::selection{background:rgba(255,77,109,.35);color:#fff;}
+  img,video{display:block;max-width:100%;}
+
+  /* ============ ROSE STAGE ============ */
+  #stage{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:
+      radial-gradient(circle at 50% 44%, #2c0511 0%, #18020b 20%, #0a0107 46%, #040106 74%, #020004 100%);
+    overflow:hidden;
+    transition:opacity 1.1s ease, transform 1.4s cubic-bezier(.4,0,.2,1), filter 1.1s ease;
+  }
+  #stage::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:radial-gradient(circle at 50% 44%, rgba(255,60,98,.20) 0%, rgba(176,22,56,.12) 20%, rgba(96,8,30,.05) 42%, transparent 64%);
+    animation:auraPulse 6.8s ease-in-out infinite;
+  }
+  @keyframes auraPulse{0%,100%{opacity:.66;}50%{opacity:1;}}
+  #stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:radial-gradient(circle at 50% 44%, transparent 36%, rgba(0,0,0,.30) 68%, rgba(0,0,0,.74) 100%);
+  }
+  #stage.gone{
+    opacity:0;
+    transform:scale(1.14);
+    filter:blur(14px);
+    pointer-events:none;
+  }
+  #roseWrap{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    filter:drop-shadow(0 0 9px rgba(255,56,96,.40)) drop-shadow(0 0 30px rgba(196,14,52,.32));
+    transform-origin:50% 43%;
+    will-change:transform;
+  }
+  #roseWrap canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+  #roseWrap.done{animation:roseBreathe 7.6s ease-in-out infinite;}
+  @keyframes roseBreathe{
+    0%,100%{transform:scale(1) rotate(0deg);}
+    30%{transform:scale(1.007) rotate(.28deg);}
+    62%{transform:scale(1.003) rotate(.08deg);}
+    82%{transform:scale(1.009) rotate(-.22deg);}
+  }
+  #dust{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;}
+  #dust i{
+    position:absolute;left:0;top:0;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,214,222,.95) 0%, rgba(255,96,128,.55) 28%, rgba(255,60,100,0) 70%);
+    animation:mote linear infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes mote{
+    0%{transform:translate3d(var(--x), var(--y), 0) scale(.55);opacity:0;}
+    12%{opacity:var(--a);}
+    55%{transform:translate3d(calc(var(--x) + var(--dx) * .6), calc(var(--y) - 54vh), 0) scale(1);}
+    90%{opacity:var(--a);}
+    100%{transform:translate3d(calc(var(--x) + var(--dx)), calc(var(--y) - 104vh), 0) scale(.65);opacity:0;}
+  }
+
+  #stageUi{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    padding:0 24px 4.4vh;
+    pointer-events:none;
+    text-align:center;
+  }
+  .counter{
+    position:absolute;
+    top:26px;
+    left:0;right:0;
+    text-align:center;
+    font-family:var(--ui);
+    font-size:10.5px;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:rgba(255,180,190,.5);
+    opacity:0;
+    transition:opacity .8s ease;
+  }
+  .counter.on{opacity:1;}
+  .counter b{font-weight:500;color:rgba(255,214,220,.85);}
+
+  #tagline{
+    font-family:var(--serif);
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(17px, 2.05vw, 28px);
+    letter-spacing:.012em;
+    line-height:1.4;
+    color:#ffe9ec;
+    text-shadow:0 0 26px rgba(255,70,100,.5), 0 0 70px rgba(180,10,45,.45);
+    max-width:24em;
+    margin:0;
+    opacity:0;
+    transform:translateY(16px);
+    filter:blur(6px);
+    transition:opacity 1.5s ease, transform 1.5s cubic-bezier(.2,.7,.2,1), filter 1.5s ease;
+  }
+  #tagline.on{opacity:1;transform:none;filter:none;}
+
+  #moreBtn{
+    pointer-events:auto;
+    margin-top:20px;
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:.7em;
+    padding:15px 34px;
+    border-radius:100px;
+    border:1px solid rgba(255,140,160,.45);
+    background:
+      radial-gradient(120% 180% at 50% 0%, rgba(255,90,120,.32), rgba(120,6,26,.28) 60%, rgba(40,2,12,.55) 100%);
+    color:#fff0f2;
+    font-family:var(--ui);
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    cursor:pointer;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(14px) scale(.97);
+    transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease, border-color .5s ease;
+    box-shadow:0 0 0 rgba(255,60,95,0), 0 18px 50px -18px rgba(255,40,80,.6);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+  #moreBtn.on{opacity:1;transform:none;}
+  #moreBtn:hover{
+    border-color:rgba(255,190,200,.8);
+    box-shadow:0 0 34px rgba(255,60,95,.55), 0 0 90px rgba(255,30,70,.35), 0 18px 60px -18px rgba(255,40,80,.8);
+  }
+  #moreBtn::after{
+    content:"";
+    position:absolute;
+    top:0;left:-60%;
+    width:45%;height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,220,225,.45), transparent);
+    transform:skewX(-18deg);
+    animation:sheen 4.6s ease-in-out infinite;
+  }
+  @keyframes sheen{
+    0%,55%{left:-60%;}
+    85%,100%{left:130%;}
+  }
+  #moreBtn span{position:relative;z-index:1;}
+  #moreBtn .heart{
+    font-size:13px;
+    animation:beat 1.9s ease-in-out infinite;
+    filter:drop-shadow(0 0 6px rgba(255,60,90,.9));
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    14%{transform:scale(1.22);}
+    28%{transform:scale(1);}
+    42%{transform:scale(1.14);}
+  }
+
+  #replay{
+    position:absolute;
+    z-index:3;
+    left:22px;bottom:20px;
+    font-family:var(--ui);
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:rgba(255,190,200,.4);
+    background:none;border:0;cursor:pointer;
+    opacity:0;transition:opacity 1s ease, color .3s;
+    pointer-events:auto;
+  }
+  #replay.on{opacity:1;}
+  #replay:hover{color:rgba(255,220,225,.85);}
+
+  #skip{
+    position:absolute;
+    z-index:3;
+    right:22px;bottom:20px;
+    font-family:var(--ui);
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:rgba(255,190,200,.35);
+    background:none;border:0;cursor:pointer;
+    transition:color .3s, opacity .6s;
+    pointer-events:auto;
+    opacity:1;
+  }
+  #skip:hover{color:rgba(255,220,225,.8);}
+  #skip.off{opacity:0;pointer-events:none;}
+
+  .flash{
+    position:fixed;inset:0;z-index:60;pointer-events:none;
+    background:radial-gradient(circle at 50% 48%, #fff 0%, #ffd9e0 18%, rgba(255,80,110,.85) 38%, rgba(120,4,24,.7) 62%, transparent 78%);
+    opacity:0;
+    transform:scale(.2);
+  }
+  .flash.go{
+    animation:flashOut 1.5s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes flashOut{
+    0%{opacity:0;transform:scale(.25);}
+    22%{opacity:1;transform:scale(1.05);}
+    100%{opacity:0;transform:scale(2.4);}
+  }
+
+  /* ============ BIRTHDAY ============ */
+  #birthday{
+    position:relative;
+    z-index:5;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #2a0612 0%, #12030a 38%, #06010a 78%, #030006 100%);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 1.2s ease .15s;
+    min-height:100vh;
+    overflow-x:clip;
+  }
+  #birthday.on{opacity:1;visibility:visible;}
+
+  .grain{
+    position:fixed;inset:0;z-index:40;pointer-events:none;
+    opacity:0;
+    transition:opacity 1.4s ease;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:12vh 22px 14vh;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    width:120vmin;height:120vmin;
+    left:50%;top:46%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,60,95,.20) 0%, rgba(180,15,45,.12) 34%, transparent 66%);
+    filter:blur(28px);
+    animation:aura 9s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes aura{
+    0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1);}
+    50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}
+  }
+
+  .eyebrow{
+    position:relative;
+    font-family:var(--ui);
+    font-size:10.5px;
+    font-weight:500;
+    letter-spacing:.62em;
+    text-transform:uppercase;
+    color:rgba(255,205,212,.62);
+    margin:0 0 clamp(20px,3.4vh,34px);
+    opacity:0;
+  }
+  .on .eyebrow{animation:fadeUp 1.2s ease .15s forwards;}
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:none;}
+  }
+
+  .display{
+    font-family:var(--serif);
+    font-weight:700;
+    line-height:.98;
+    letter-spacing:-.012em;
+    margin:0;
+    text-transform:uppercase;
+  }
+  .l1{font-size:clamp(21px, 7.2vw, 92px);white-space:nowrap;}
+  .l2{
+    font-size:clamp(64px, 16vw, 190px);
+    margin-top:.02em;
+    letter-spacing:.005em;
+  }
+  .ch{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(.42em) rotateX(-68deg) scale(.94);
+    filter:blur(14px);
+    background:linear-gradient(178deg,#fff 0%,#ffe4e8 26%,#ff8fa3 56%,#e01b3c 78%,#8d0a24 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    will-change:transform,opacity,filter;
+  }
+  .l1 .ch{
+    background:linear-gradient(178deg,#fffaf3 0%,#f7e6cf 30%,#e9c7a3 58%,#c99a6d 82%,#8a5f3c 100%);
+    -webkit-background-clip:text;background-clip:text;
+  }
+  .ch.space{width:.28em;}
+  .l2 .ch.emoji{font-size:.54em;vertical-align:.1em;margin-left:.08em;}
+  .play .ch{
+    animation:chIn 1.15s cubic-bezier(.16,.84,.28,1) forwards;
+    animation-delay:calc(var(--i) * 42ms + 380ms);
+  }
+  @keyframes chIn{
+    0%{opacity:0;transform:translateY(.42em) rotateX(-68deg) scale(.94);filter:blur(14px);}
+    60%{opacity:1;filter:blur(0);}
+    100%{opacity:1;transform:none;filter:blur(0);}
+  }
+
+  .amp{
+    display:block;
+    margin:clamp(18px,3vh,30px) auto clamp(8px,1.4vh,14px);
+    width:min(320px, 52vw);
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,150,165,.7), transparent);
+    opacity:0;
+    transform:scaleX(.3);
+  }
+  .on .amp{animation:lineIn 1.6s cubic-bezier(.2,.7,.2,1) 1.5s forwards;}
+  @keyframes lineIn{
+    to{opacity:1;transform:scaleX(1);}
+  }
+
+  .from{
+    position:relative;
+    font-family:var(--hand);
+    font-size:clamp(26px, 3.4vw, 44px);
+    color:#ffd9df;
+    letter-spacing:.02em;
+    margin-top:clamp(14px,2.2vh,22px);
+    opacity:0;
+    text-shadow:0 0 26px rgba(255,70,105,.45);
+  }
+  .on .from{animation:fadeUp 1.4s ease 1.9s forwards;}
+
+  .scrollCue{
+    position:absolute;
+    bottom:clamp(22px,4vh,44px);
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:9px;
+    font-family:var(--ui);
+    font-size:9px;
+    letter-spacing:.4em;
+    text-transform:uppercase;
+    color:rgba(255,200,210,.42);
+    opacity:0;
+  }
+  .on .scrollCue{animation:fadeUp 1.4s ease 2.6s forwards;}
+  .scrollCue i{
+    display:block;width:1px;height:44px;
+    background:linear-gradient(180deg, rgba(255,150,170,.8), transparent);
+    animation:cue 2.4s ease-in-out infinite;
+    transform-origin:top;
+  }
+  @keyframes cue{
+    0%,100%{transform:scaleY(.35);opacity:.3;}
+    50%{transform:scaleY(1);opacity:1;}
+  }
+
+  /* --- shared section bits --- */
+  .sec{position:relative;padding:clamp(80px,12vh,150px) 22px;max-width:1180px;margin:0 auto;}
+  .secHead{text-align:center;margin-bottom:clamp(42px,6vh,74px);}
+  .kicker{
+    font-family:var(--ui);
+    font-size:10px;
+    font-weight:500;
+    letter-spacing:.52em;
+    text-transform:uppercase;
+    color:rgba(255,170,185,.55);
+    margin:0 0 16px;
+  }
+  .secTitle{
+    font-family:var(--serif);
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(26px,4vw,46px);
+    margin:0;
+    color:#ffeef0;
+    letter-spacing:.01em;
+  }
+  .secSub{
+    font-family:var(--body);
+    font-size:clamp(15px,1.5vw,18px);
+    color:rgba(246,225,228,.55);
+    margin:14px auto 0;
+    max-width:34em;
+    line-height:1.7;
+  }
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* --- gallery --- */
+  .shots{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:clamp(16px,2.4vw,34px);
+    align-items:start;
+  }
+  .shot{
+    position:relative;
+    background:linear-gradient(180deg,#fdf7f3,#f2e7df);
+    padding:13px 13px 0;
+    border-radius:3px;
+    box-shadow:0 26px 60px -22px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.5) inset;
+    transform:rotate(var(--r,0deg));
+    transition:transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease;
+    cursor:zoom-in;
+  }
+  .shot:nth-child(1){--r:-2.2deg;}
+  .shot:nth-child(2){--r:1.4deg;margin-top:clamp(10px,3vw,46px);}
+  .shot:nth-child(3){--r:-1.1deg;}
+  .shot:hover{
+    transform:rotate(0deg) translateY(-10px) scale(1.015);
+    box-shadow:0 40px 80px -26px rgba(0,0,0,.95), 0 0 0 1px rgba(255,120,145,.25);
+  }
+  .shot .frame{
+    overflow:hidden;
+    border-radius:1px;
+    background:#1a0a10;
+    aspect-ratio:4/5;
+  }
+  .shot:nth-child(3) .frame{aspect-ratio:1/1;}
+  .shot img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .8s ease;
+    filter:saturate(.94) contrast(1.03);
+  }
+  .shot:hover img{transform:scale(1.045);filter:saturate(1.06) contrast(1.05);}
+  .shot .cap{
+    font-family:var(--hand);
+    font-size:clamp(19px,2vw,26px);
+    color:#3a1520;
+    text-align:center;
+    padding:12px 4px 15px;
+    letter-spacing:.01em;
+  }
+
+  /* lightbox */
+  #lb{
+    position:fixed;inset:0;z-index:70;
+    display:flex;align-items:center;justify-content:center;
+    padding:4vh 4vw;
+    background:rgba(4,0,6,.92);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    opacity:0;visibility:hidden;
+    transition:opacity .5s ease, visibility .5s;
+    cursor:zoom-out;
+  }
+  #lb.on{opacity:1;visibility:visible;}
+  #lb img{
+    max-width:min(100%, 1100px);
+    max-height:88vh;
+    border-radius:4px;
+    box-shadow:0 40px 120px -30px rgba(255,40,80,.35), 0 0 0 1px rgba(255,255,255,.09);
+    transform:scale(.94);
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  #lb.on img{transform:scale(1);}
+
+  /* --- letter --- */
+  .letterWrap{position:relative;background:#050506;}
+  #letterBg{
+    position:sticky;top:0;z-index:0;
+    height:100vh;height:100svh;
+    margin-bottom:-100vh;margin-bottom:-100svh;
+    overflow:hidden;
+    background:#050506;
+    opacity:0;
+    transition:opacity 1.6s ease;
+    pointer-events:none;
+  }
+  #letterBg.on{opacity:1;}
+  #letterBg video{
+    position:absolute;top:50%;left:50%;
+    width:100vh;height:100vw;
+    transform:translate(-50%,-50%) rotate(90deg) scale(1.3);
+    object-fit:cover;
+  }
+  .letterInner{
+    position:relative;
+    z-index:2;
+    max-width:760px;
+    margin:0 auto;
+    padding:clamp(90px,14vh,160px) 24px clamp(90px,14vh,160px);
+  }
+  .letterCard{
+    position:relative;
+    padding:clamp(10px,2vw,24px) clamp(6px,1.6vw,18px);
+  }
+  .letterTop{
+    text-align:center;
+    margin-bottom:clamp(30px,4vh,46px);
+  }
+  .letterTop .kicker{
+    margin-bottom:12px;
+    text-shadow:0 1px 10px rgba(0,0,0,.95), 0 0 22px rgba(0,0,0,.8);
+  }
+  .letterTop h2{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(30px,4.6vw,52px);
+    margin:0;
+    background:linear-gradient(180deg,#ffffff,#ffe9ec 55%,#ff9fb0);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.9)) drop-shadow(0 0 24px rgba(0,0,0,.65));
+  }
+  .letterBody p{
+    font-family:var(--body);
+    font-size:clamp(17px,1.62vw,21px);
+    line-height:1.92;
+    color:rgba(255,251,251,.98);
+    margin:0 0 1.35em;
+    letter-spacing:.006em;
+    text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.88), 0 0 30px rgba(0,0,0,.7);
+  }
+  .letterBody p.salut{
+    font-family:var(--hand);
+    font-size:clamp(26px,3vw,36px);
+    color:#fff6f7;
+    line-height:1.4;
+    margin-bottom:.7em;
+  }
+  .letterBody p strong{color:#fff;font-weight:500;}
+  .letterBody .caps{
+    font-family:var(--ui);
+    font-size:.82em;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#fff;
+  }
+  .sign{
+    margin-top:clamp(38px,5vh,60px);
+    text-align:right;
+  }
+  .sign .who{
+    font-family:var(--hand);
+    font-size:clamp(30px,3.6vw,44px);
+    color:#fff8f8;
+    line-height:1.3;
+    text-shadow:0 2px 4px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.85), 0 0 34px rgba(0,0,0,.65);
+  }
+  .sign .heart{
+    display:inline-block;
+    animation:beat 2.2s ease-in-out infinite;
+  }
+
+  .outro{
+    position:relative;
+    text-align:center;
+    padding:clamp(70px,12vh,140px) 22px clamp(90px,14vh,150px);
+  }
+  .outro h3{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(26px,4.4vw,54px);
+    margin:0 0 18px;
+    color:#fff0f2;
+    text-shadow:0 0 40px rgba(255,70,105,.35);
+  }
+  .outro p{
+    font-family:var(--body);
+    font-size:clamp(16px,1.7vw,20px);
+    color:rgba(246,225,228,.55);
+    margin:0;
+    letter-spacing:.04em;
+  }
+  .hearts{
+    display:flex;justify-content:center;gap:14px;
+    margin-top:30px;
+    font-size:15px;
+    color:rgba(255,120,145,.75);
+  }
+  .hearts span{animation:float 3.6s ease-in-out infinite;}
+  .hearts span:nth-child(2){animation-delay:.5s;}
+  .hearts span:nth-child(3){animation-delay:1s;}
+  .hearts span:nth-child(4){animation-delay:1.5s;}
+  .hearts span:nth-child(5){animation-delay:2s;}
+  @keyframes float{
+    0%,100%{transform:translateY(0);opacity:.5;}
+    50%{transform:translateY(-9px);opacity:1;}
+  }
+
+  @media (max-width:860px){
+    .shots{grid-template-columns:1fr;gap:34px;max-width:420px;margin:0 auto;}
+    .shot:nth-child(2){margin-top:0;}
+    .shot:nth-child(n){--r:0deg;}
+    .shot .frame{aspect-ratio:4/5;}
+    .letterInner{padding-left:16px;padding-right:16px;}
+    #stageUi{padding-bottom:7vh;}
+    #moreBtn{padding:15px 26px;font-size:10.5px;letter-spacing:.2em;}
+  }
+  @media (max-width:520px){
+    .counter{font-size:9px;letter-spacing:.3em;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ROSE ================= -->
+<div id="stage">
+  <div id="roseWrap" aria-hidden="true"></div>
+  <div id="dust" aria-hidden="true"></div>
+  <div id="stageUi">
+    <div class="counter" id="counter">I LOVE YOU APPU &nbsp;·&nbsp; <b id="countNum">0</b> / 1000</div>
+    <p id="tagline">1000 times I said it, and I'd still say it a million more.</p>
+    <button id="moreBtn" aria-label="Press for more surprise"><span>Press for more surprise</span><span class="heart">❤️</span></button>
+  </div>
+  <button id="skip">Skip</button>
+  <button id="replay">↻ Replay</button>
+</div>
+<div class="flash" id="flash"></div>
+
+<!-- ================= BIRTHDAY ================= -->
+<main id="birthday" aria-hidden="true">
+
+  <section class="hero" id="hero">
+    <p class="eyebrow">20 · December</p>
+    <h1 class="display l1" data-split>Happy 25th Birthday</h1>
+    <h1 class="display l2" data-split>Appu ❤️</h1>
+    <span class="amp"></span>
+    <p class="from">From Gayu</p>
+    <div class="scrollCue"><span>scroll</span><i></i></div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="secHead reveal">
+      <p class="kicker">The little archive</p>
+      <h2 class="secTitle">Our four hours, on repeat</h2>
+      <p class="secSub">Five months of distance, and then — finally — you, right in front of me.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot reveal" data-full="media/photo-1.jpeg">
+        <div class="frame"><img src="media/photo-1.jpeg" alt="Us, together" loading="lazy"></div>
+        <figcaption class="cap">the smile I waited for</figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="media/photo-2.jpeg">
+        <div class="frame"><img src="media/photo-2.jpeg" alt="Us at the mall" loading="lazy"></div>
+        <figcaption class="cap">my favourite face</figcaption>
+      </figure>
+      <figure class="shot reveal" data-full="media/photo-3.jpeg">
+        <div class="frame"><img src="media/photo-3.jpeg" alt="Three moments with us" loading="lazy"></div>
+        <figcaption class="cap">all of it, in one frame</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="letterWrap" id="letterWrap">
+    <div id="letterBg">
+      <video id="letterVideo" src="media/us.mp4" muted loop playsinline preload="auto"></video>
+    </div>
+    <div class="letterInner">
+      <div class="letterCard">
+        <div class="letterTop">
+          <p class="kicker">A letter for you</p>
+          <h2>For my Appu</h2>
+        </div>
+        <div class="letterBody">
+          <p class="salut">To my Appu, ❤️</p>
+          <p>Happiest birthday, my love! ❤️ I don't even know where to begin because there is so much I want to tell you, and somehow, no amount of words ever feels enough when it comes to you.</p>
+          <p>You came into my life during a time when I was still figuring out how to be okay again. I wasn't really expecting anything, and I definitely wasn't expecting someone like you. But then you happened, and slowly, without even realising it, you became such an important part of my life. You made me smile on days I didn't feel like smiling, gave me reasons to look forward to tomorrow, and reminded me that love can be gentle, beautiful and reassuring.</p>
+          <p>One thing I will always be grateful for is how you have never made me feel like I'm in a long-distance relationship. Even though there are miles between us, you have always found a way to make me feel close to you. Every call, every video call, every little update about your day, every random conversation and every moment you make time for me means more than you probably realise. It's not just about calling or texting; it's about knowing that somewhere, even with all the distance, there is someone who genuinely wants me to be a part of his everyday life. And that someone is you.</p>
+          <p>And then, after five whole months of loving each other from a distance, we finally got to meet. I still think about those four hours. <span class="caps">Four hours!</span> How can something I waited for so long feel like it ended in the blink of an eye? I wanted time to slow down. I wanted to hold on to every second, look at you a little longer, stay beside you a little more and forget that we had to go back to being miles apart again. It was such a short meeting, but it gave me memories I will keep close to my heart for a very long time. Seeing you in front of me, instead of through a screen, was a feeling I cannot properly put into words.</p>
+          <p>I wish you knew how happy you make me. I hope you never doubt how much you mean to me. I love the little things about you, the way you make time for me, the way you include me in your day, the way you make ordinary moments feel special and the way you make this distance feel a little less difficult.</p>
+          <p>On your birthday, I wish you all the happiness this world has to offer. I hope you achieve everything you've ever dreamed of. I hope life is kind to you, that you always have reasons to smile, and that even on your hardest days, you remember how loved and appreciated you are. I wish I could be beside you tomorrow, celebrate with you, hug you for as long as I want and make you feel just how special you are to me. But until I can do all of that in person, I hope these words make you feel a little of the love I'm sending your way.</p>
+          <p>And Appu, I don't know what the future has planned for us, but I genuinely hope it has so many more meetings, countless hugs, endless conversations, silly fights, laughter, adventures and birthdays together. I hope one day we won't have to count the days until we meet or wish that our calls could last a little longer. I hope we get to experience the beautiful little things of everyday life together.</p>
+          <p>Thank you for coming into my life. Thank you for being patient with the distance, for making efforts, for being present and for making me feel loved in ways that words cannot always explain. Most importantly, thank you for being <strong>YOU</strong>.</p>
+          <p>If I could ask for one birthday wish for myself, it would be to have many more birthdays where I get to celebrate you, love you and remind you how precious you are to me.</p>
+          <p>Happy birthday once again, my Appu.</p>
+          <p>I love you, and I hope you never forget that. Until I get to hold you again, consider this letter a really, really long hug from me.</p>
+          <div class="sign">
+            <div class="who">With all my love,<br>Your girl. <span class="heart">❤️</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="outro">
+    <h3>Happy birthday, Appu.</h3>
+    <p>1000 roses would not be enough. So here is one, made of a thousand confessions.</p>
+    <div class="hearts"><span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span></div>
+  </section>
+
+</main>
+
+<div id="lb" role="dialog" aria-label="Photo"><img alt=""></div>
+<div class="grain"></div>
+
+<script>
+/* =========================================================
+   THE 1000 × "I LOVE YOU APPU" ROSE
+   Every single mark on the canvas is one repetition of the
+   phrase, laid along the contour lines of a rose's petals.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var PHRASE = 'I LOVE YOU APPU';
+  var TOTAL = 1000;
+  var FONT_STACK = '"Barlow Condensed", "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+  var WEIGHT = 600;
+
+  // ---- rose geometry (unit radius = 1) -------------------------------
+  var TAU = Math.PI * 2;
+  var EDGE = 0.76, POW = 1.15, C = 1 - Math.pow(EDGE, 1 / POW);
+  var PACK = 1.06;      // gap between repetitions along a contour
+  var GAP = 1.12;       // radial spacing between contours, in font-size units
+  var CHARW = 6.15;     // measured, em-width of the phrase
+  var SEED = 20251220;
+
+  // A real rose grows its petals on a golden-angle spiral: each petal is a
+  // broad, cupped fan that is tucked under the next one toward the centre.
+  var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  var PETALS = {
+    P: 26,           // number of petals in the spiral
+    rMin: 0.055,     // rim radius of the innermost petal
+    rMax: 1.0,       // rim radius of the outermost petals
+    rPow: 0.92,
+    hw0: 0.60, hw1: 1.02,   // half-width of petals (radians), inner -> outer
+    base: 0.42,      // where a petal's root sits, as a fraction of its rim
+    vmax: 0.80,      // part of each petal that carries contours
+    fm0: 0.42, fm1: 1.0     // font multiplier, inner -> outer
+  };
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gcurve(u) {
+    var uu = Math.min(1, Math.abs(u));
+    return Math.pow(1 - C * uu * uu, POW);
+  }
+  function petalPoint(a, hw, R, b, u, v, twist) {
+    var r = b + (R * gcurve(u) - b) * (1 - v);
+    var ratio = r / R;
+    var th = a + u * hw * ratio + (twist || 0) * (1 - ratio);
+    return [r * Math.cos(th), r * Math.sin(th)];
+  }
+
+  // ---------------------------------------------------------------
+  var wrap = document.getElementById('roseWrap');
+
+  // Layered 2D canvases. Finished repetitions are stamped once, into one of
+  // three depth bands (outer petals at the bottom, the tight centre on top);
+  // only the handful of repetitions currently in flight are redrawn each
+  // frame. The browser compositor stacks the layers, so the animation stays
+  // smooth even with all 1000 phrases on screen.
+  var bandC = [], bandX = [];
+  var activeC = document.createElement('canvas');
+  var actx = activeC.getContext('2d');
+  for (var bi = 0; bi < 3; bi++) {
+    (function () {
+      var c = document.createElement('canvas');
+      bandC.push(c);
+      bandX.push(c.getContext('2d'));
+      wrap.appendChild(c);
+    })();
+  }
+  wrap.appendChild(activeC);
+  // a scratch context used only to measure the webfont
+  var measureC = document.createElement('canvas').getContext('2d');
+
+  var DPR = 1, VW = 0, VH = 0, R = 1, CX = 0, CY = 0;
+  var OX = 0, OY = 0, RS = 1;
+  var items = [];
+  var contours = [];
+  var paintOrder = [];
+  var layoutReady = false;
+
+  var START_DELAY = 950;
+  var SPREAD = 15200;
+  var TRAVEL = 1750;
+  var ASSEMBLY_END = START_DELAY + SPREAD + TRAVEL;
+
+  var started = 0;
+  var finished = false;
+  var finalMode = false;
+  var activeDrawn = false;
+  var cursor = 0;
+
+  // ---- colour ramp: deep burgundy core -> scarlet rim ----------------
+  var STOPS = [
+    [0.00, 346, 62, 21],
+    [0.22, 345, 72, 27],
+    [0.45, 347, 79, 34],
+    [0.66, 350, 84, 42],
+    [0.85, 353, 88, 50],
+    [1.00, 356, 92, 58]
+  ];
+  function ramp(t) {
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    for (var i = 1; i < STOPS.length; i++) {
+      if (t <= STOPS[i][0]) {
+        var a = STOPS[i - 1], b = STOPS[i];
+        var k = (t - a[0]) / (b[0] - a[0]);
+        return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k];
+      }
+    }
+    return [STOPS[5][1], STOPS[5][2], STOPS[5][3]];
+  }
+  function css(h, s, l, al) {
+    return 'hsla(' + h.toFixed(1) + ',' + s.toFixed(1) + '%,' + l.toFixed(1) + '%,' + al.toFixed(3) + ')';
+  }
+
+  // ---- build the contour network ------------------------------------
+  function buildContours(fs) {
+    var rnd = mulberry32(SEED);
+    var out = [];
+    for (var i = 0; i < PETALS.P; i++) {
+      var t = i / (PETALS.P - 1);
+      var rim = PETALS.rMin + (PETALS.rMax - PETALS.rMin) * Math.pow(t, PETALS.rPow);
+      var a = i * GOLDEN + 0.4 + (rnd() - 0.5) * 0.10;
+      var hw = PETALS.hw0 + (PETALS.hw1 - PETALS.hw0) * t;
+      var bb = PETALS.base * rim + 0.012;
+      var f = fs * (PETALS.fm0 + (PETALS.fm1 - PETALS.fm0) * Math.pow(t, 0.8));
+      var twist = ((i % 2) ? 1 : -1) * 0.16 * t + (rnd() - 0.5) * 0.08;
+      var A = Math.max(2, Math.round((rim - bb) * PETALS.vmax / (GAP * f)));
+      for (var j = 0; j < A; j++) {
+        var v = (j / (A - 1)) * PETALS.vmax;
+        // sample the contour into a polyline (arc-length parameterised)
+        var N = 26, pts = [], cum = [0], L = 0, px = 0, py = 0;
+        for (var k = 0; k <= N; k++) {
+          var u = -1 + (2 * k) / N;
+          var p = petalPoint(a, hw, rim, bb, u, v, twist);
+          pts.push(p);
+          if (k) { L += Math.hypot(p[0] - px, p[1] - py); cum.push(L); }
+          px = p[0]; py = p[1];
+        }
+        var jf = j / (A - 1);
+        out.push({
+          ri: i, a: a, hw: hw, R: rim, b: bb, v: v, jf: jf,
+          fs: f, len: L, pts: pts, cum: cum, tone: t,
+          rim: jf < 0.04,
+          under: jf > 0.04 && jf < 0.26
+        });
+      }
+    }
+    return out;
+  }
+
+  function pointAt(c, s) {
+    var cum = c.cum, lo = 0, hi = cum.length - 1;
+    if (s <= 0) { lo = 0; hi = 1; s = 0; }
+    else if (s >= cum[cum.length - 1]) { lo = cum.length - 2; hi = cum.length - 1; s = cum[cum.length - 1]; }
+    else {
+      while (hi - lo > 1) {
+        var mid = (lo + hi) >> 1;
+        if (cum[mid] <= s) lo = mid; else hi = mid;
+      }
+    }
+    var seg = cum[hi] - cum[lo] || 1;
+    var t = (s - cum[lo]) / seg;
+    var p0 = c.pts[lo], p1 = c.pts[hi];
+    return {
+      x: p0[0] + (p1[0] - p0[0]) * t,
+      y: p0[1] + (p1[1] - p0[1]) * t,
+      ang: Math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    };
+  }
+
+  // ---- measure the phrase once the font is available ----------------
+  function measure() {
+    measureC.font = WEIGHT + ' 100px ' + FONT_STACK;
+    var w = measureC.measureText(PHRASE).width;
+    if (w > 50) CHARW = w / 100;
+  }
+
+  // ---- layout: distribute exactly 1000 repetitions -------------------
+  function layout() {
+    // solve a base font size (unit = R) such that the contours hold exactly TOTAL copies
+    var fs = 0.026;
+    for (var it = 0; it < 12; it++) {
+      contours = buildContours(fs);
+      var ideal = 0;
+      for (var i = 0; i < contours.length; i++) {
+        ideal += contours[i].len / (CHARW * contours[i].fs * PACK);
+      }
+      fs *= Math.sqrt(ideal / TOTAL);
+      if (Math.abs(ideal - TOTAL) < 0.4) break;
+    }
+    contours = buildContours(fs);
+
+    // largest-remainder allocation -> exactly 1000
+    var ideals = [], sum = 0;
+    for (var i = 0; i < contours.length; i++) {
+      var v = contours[i].len / (CHARW * contours[i].fs * PACK);
+      ideals.push(v); sum += v;
+    }
+    var scaled = [], counts = [], total = 0;
+    for (i = 0; i < ideals.length; i++) {
+      var sv = ideals[i] * TOTAL / sum;
+      scaled.push(sv);
+      counts.push(Math.floor(sv));
+      total += Math.floor(sv);
+    }
+    var order = scaled.map(function (v, i) { return { i: i, f: v - Math.floor(v) }; })
+      .sort(function (a, b) { return b.f - a.f; });
+    var rem = TOTAL - total;
+    for (i = 0; i < rem; i++) counts[order[i % order.length].i]++;
+    // no empty contours: every contour carries at least one repetition
+    for (i = 0; i < counts.length; i++) {
+      if (counts[i] === 0) {
+        var donor = -1;
+        for (var j = 0; j < counts.length; j++) if (counts[j] > 1 && (donor < 0 || counts[j] > counts[donor])) donor = j;
+        if (donor >= 0) { counts[donor]--; counts[i] = 1; }
+      }
+    }
+
+    items = [];
+    var rnd = mulberry32(SEED + 7);
+    for (i = 0; i < contours.length; i++) {
+      var c = contours[i];
+      var n = counts[i];
+      var width = CHARW * c.fs;
+      var span = c.len - width;
+      if (span < 0) span = 0;
+      var startS = width * 0.5;
+      for (var k = 0; k < n; k++) {
+        var s = n === 1 ? c.len * 0.5 : startS + (span * k) / (n - 1);
+        var p = pointAt(c, s);
+        var uNorm = n === 1 ? 0 : (k / (n - 1)) * 2 - 1;
+
+        // colour
+        var tone = c.tone + (c.rim ? 0.13 : 0) - (c.under ? 0.10 : 0) - Math.abs(uNorm) * 0.06;
+        var shade = Math.cos(Math.atan2(p.y, p.x) - 2.35) * 0.05;
+        tone += shade + (rnd() - 0.5) * 0.05;
+        var rgb = ramp(tone);
+        var alpha = 0.86 + rnd() * 0.14;
+        if (c.rim) alpha = Math.min(1, alpha + 0.1);
+        // rare pink sparkle on petal edges
+        var sparkle = rnd() < 0.045;
+        if (sparkle) {
+          items.push({
+            x: p.x, y: p.y, ang: p.ang, fs: c.fs * 0.82, c: i, s: s, ri: c.ri,
+            color: 'hsla(' + (352 + rnd() * 6).toFixed(0) + ',100%,' + (74 + rnd() * 10).toFixed(0) + '%,0.55)',
+            alpha: 1, sparkle: true, d: 0
+          });
+          continue;
+        }
+        items.push({
+          x: p.x, y: p.y, ang: p.ang, fs: c.fs, c: i, s: s, ri: c.ri,
+          color: css(rgb[0], rgb[1], rgb[2], alpha),
+          alpha: 1, sparkle: false, d: 0
+        });
+      }
+    }
+
+    // ---- assembly order: inner rings first, sweeping around ----------
+    for (i = 0; i < items.length; i++) {
+      var it2 = items[i];
+      var th = Math.atan2(it2.y, it2.x);
+      var norm = ((th + Math.PI) / TAU);
+      it2.key = it2.ri + norm * 0.55;
+    }
+    items.sort(function (a, b) { return a.key - b.key; });
+
+    // time budget: every petal gets room to be seen, larger petals get more
+    var perPetal = new Array(PETALS.P).fill(0);
+    for (i = 0; i < items.length; i++) perPetal[items[i].ri]++;
+    var weights = [], totalW = 0;
+    for (i = 0; i < PETALS.P; i++) {
+      var w = 4 + Math.pow(Math.max(1, perPetal[i]), 0.8);
+      weights.push(w); totalW += w;
+    }
+    var slotStart = [], slotSize = [], acc = 0;
+    for (i = 0; i < PETALS.P; i++) {
+      slotStart.push(acc / totalW);
+      slotSize.push(weights[i] / totalW);
+      acc += weights[i];
+    }
+    var seen = new Array(PETALS.P).fill(0);
+    for (i = 0; i < items.length; i++) {
+      var itA = items[i];
+      var k = seen[itA.ri]++;
+      var frac = perPetal[itA.ri] > 1 ? k / (perPetal[itA.ri] - 1) : 0.5;
+      itA.delay = START_DELAY + (slotStart[itA.ri] + frac * slotSize[itA.ri]) * SPREAD;
+      itA.done = false;
+      itA.px = itA.x;
+      itA.py = itA.y;
+      itA.pang = itA.ang;
+      itA.pscale = 1;
+      itA.palpha = 0;
+    }
+    // ---- painting order: outer petals first, the tight centre on top --
+    paintOrder = items.slice().sort(function (a, b) {
+      if (a.ri !== b.ri) return b.ri - a.ri;
+      return (b.x * b.x + b.y * b.y) - (a.x * a.x + a.y * a.y);
+    });
+    layoutReady = true;
+    cursor = 0;
+    finalMode = false;
+    if (window.__roseDebug) console.log('[rose] copies', items.length, 'contours', contours.length, 'fs', fs.toFixed(4), 'charw', CHARW.toFixed(3));
+    if (items.length !== TOTAL) console.warn('[rose] expected', TOTAL, 'got', items.length);
+  }
+
+  // ---- sizing --------------------------------------------------------
+  function sizeCanvas(c) {
+    c.width = Math.round(VW * DPR);
+    c.height = Math.round(VH * DPR);
+  }
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    VW = window.innerWidth;
+    VH = window.innerHeight;
+
+    R = Math.min(VW * 0.465, VH * 0.358);
+    CX = VW * 0.5;
+    CY = VH * 0.436;
+    OX = CX * DPR;
+    OY = CY * DPR;
+    RS = R * DPR;
+
+    var w = Math.ceil(VW * DPR);
+    var h = Math.ceil(VH * DPR);
+    for (var b = 0; b < 3; b++) { bandC[b].width = w; bandC[b].height = h; }
+    activeC.width = w; activeC.height = h;
+    OX = CX * (w / VW);
+    OY = CY * (h / VH);
+    RS = R * (w / VW);
+
+    for (b = 0; b < 3; b++) {
+      bandX[b].textAlign = 'center';
+      bandX[b].textBaseline = 'middle';
+    }
+    actx.textAlign = 'center';
+    actx.textBaseline = 'middle';
+    activeDrawn = false;
+    if (layoutReady) repaintAll();
+  }
+
+  // ---- the layered rose ------------------------------------------------
+  // Three depth bands keep the intended layering (outer petals underneath,
+  // the tight centre on top) while still letting finished phrases be
+  // stamped once and never touched again.
+  function bandOf(it) { return it.ri < 9 ? 2 : it.ri < 18 ? 1 : 0; }
+
+  function clearCtx(g, c) {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, c.width, c.height);
+  }
+
+  // draw one repetition at its current position / scale / opacity
+  function stamp(g, it, last) {
+    var fs = it.fs * it.pscale * RS;
+    if (fs < 0.6 || it.palpha <= 0.012) return last;
+    var fstr = WEIGHT + ' ' + fs.toFixed(2) + 'px ' + FONT_STACK;
+    if (!last || fstr !== last.font) { g.font = fstr; last = last || {}; last.font = fstr; }
+    if (it.color !== last.color) { g.fillStyle = it.color; last.color = it.color; }
+    var co = Math.cos(it.pang), si = Math.sin(it.pang);
+    g.setTransform(co, si, -si, co, OX + it.px * RS, OY + it.py * RS);
+    g.globalAlpha = it.palpha;
+    g.fillText(PHRASE, 0, 0);
+    return last;
+  }
+
+  function settle(it) {
+    it.px = it.x; it.py = it.y; it.pang = it.ang;
+    it.pscale = 1; it.palpha = it.alpha; it.done = true;
+    stamp(bandX[bandOf(it)], it, null);
+  }
+
+  // re-stamp everything that is already settled (after a resize or font swap)
+  function repaintAll() {
+    var b;
+    for (b = 0; b < 3; b++) clearCtx(bandX[b], bandC[b]);
+    clearCtx(actx, activeC);
+    activeDrawn = false;
+    if (finalMode && finished) { renderFinal(); return; }
+    for (b = 0; b < 3; b++) {
+      var g = bandX[b], last = null;
+      for (var i = 0; i < cursor; i++) {
+        var it = items[i];
+        if (it.done) last = stamp(g, it, last);
+      }
+    }
+  }
+
+  // the completed rose, painted in one pass in its true back-to-front order
+  function renderFinal() {
+    var b;
+    for (b = 0; b < 3; b++) clearCtx(bandX[b], bandC[b]);
+    clearCtx(actx, activeC);
+    activeDrawn = false;
+    finalMode = true;
+    var g = bandX[0], last = null;
+    for (var n = 0; n < paintOrder.length; n++) last = stamp(g, paintOrder[n], last);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+  }
+
+  // the repetitions currently travelling into place
+  function renderActive(t) {
+    clearCtx(actx, activeC);
+    activeDrawn = true;
+    var last = null;
+    for (var i = cursor; i < items.length; i++) {
+      var it = items[i];
+      if (it.done) continue;
+      if (t <= it.delay) break;          // items are sorted by start time
+      last = stamp(actx, it, last);
+    }
+  }
+
+  // ---- drifting dust motes (DOM + CSS animations, zero canvas cost) ----
+  function initDust() {
+    var dust = document.getElementById('dust');
+    var rnd = mulberry32(99);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 28; i++) {
+      var m = document.createElement('i');
+      var size = 4 + rnd() * 11;
+      var x = 2 + rnd() * 96;
+      var y = 4 + rnd() * 98;
+      var dx = (rnd() - 0.5) * 18;
+      var dur = 15 + rnd() * 22;
+      var delay = -rnd() * dur;
+      m.style.cssText =
+        'width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;' +
+        '--x:' + x.toFixed(2) + 'vw;--y:' + y.toFixed(2) + 'vh;--dx:' + dx.toFixed(2) + 'vw;' +
+        '--a:' + (0.22 + rnd() * 0.52).toFixed(2) + ';' +
+        'animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + delay.toFixed(1) + 's;';
+      frag.appendChild(m);
+    }
+    dust.appendChild(frag);
+  }
+
+  // ---- main loop ------------------------------------------------------
+  var raf = 0, running = true;
+
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+  function update(t) {
+    var inFlight = false;
+    for (var i = cursor; i < items.length; i++) {
+      var it = items[i];
+      var p = (t - it.delay) / TRAVEL;
+      if (p <= 0) break;
+      if (it.done) continue;
+      if (p >= 1) {
+        settle(it);                       // stamp once into its depth band
+      } else {
+        // travel along its own curved contour, blooming outward
+        var e = easeOutCubic(p);
+        var c = contours[it.c];
+        var width = CHARW * c.fs;
+        var from = it.s - width * 1.15;
+        var s = from + (it.s - from) * e;
+        var pt = pointAt(c, s);
+        var bloom = 0.80 + 0.20 * e;
+        it.px = pt.x * bloom;
+        it.py = pt.y * bloom;
+        it.pang = pt.ang;
+        it.pscale = 0.62 + 0.38 * e;
+        it.palpha = Math.min(1, p * 1.9) * it.alpha;
+        inFlight = true;
+      }
+    }
+    while (cursor < items.length && items[cursor].done) cursor++;
+    return inFlight;
+  }
+
+  // stamp everything that has not settled yet and paint the finished rose
+  function finishAll() {
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it.done) {
+        it.px = it.x; it.py = it.y; it.pang = it.ang;
+        it.pscale = 1; it.palpha = it.alpha; it.done = true;
+      }
+    }
+    cursor = items.length;
+    renderFinal();
+    wrap.classList.add('done');
+  }
+
+  var counterEl = document.getElementById('countNum');
+  var counterWrap = document.getElementById('counter');
+  var lastCount = -1;
+
+  function draw(t) {
+    if (!layoutReady) return;
+    var now = t || performance.now();
+
+    if (update(now)) renderActive(now);
+    else if (activeDrawn) { clearCtx(actx, activeC); activeDrawn = false; }
+
+    // settled count for the little counter
+    var settled = cursor;
+    if (settled !== lastCount) {
+      lastCount = settled;
+      counterEl.textContent = Math.min(settled, TOTAL);
+    }
+  }
+
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    if (!running) return;
+    draw(t);
+    if (!finished && t - started > ASSEMBLY_END) {
+      finished = true;
+      finishAll();
+      onComplete();
+    }
+  }
+
+  // ---- completion -----------------------------------------------------
+  function onComplete() {
+    document.getElementById('skip').classList.add('off');
+    setTimeout(function () {
+      document.getElementById('tagline').classList.add('on');
+    }, 500);
+    setTimeout(function () {
+      document.getElementById('moreBtn').classList.add('on');
+      document.getElementById('replay').classList.add('on');
+    }, 2100);
+  }
+
+  // ---- boot -----------------------------------------------------------
+  function boot() {
+    initDust();
+    measure();
+    resize();
+    layout();
+    repaintAll();
+    started = performance.now();
+    raf = requestAnimationFrame(loop);
+    setTimeout(function () { counterWrap.classList.add('on'); }, 400);
+  }
+
+  // re-measure when webfonts arrive, then rebuild the layout
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      var before = CHARW;
+      measure();
+      if (Math.abs(before - CHARW) / before > 0.012) {
+        var wasFinished = finished;
+        finalMode = false;
+        layout();
+        if (wasFinished) {
+          for (var i = 0; i < items.length; i++) {
+            items[i].px = items[i].x; items[i].py = items[i].y;
+            items[i].pang = items[i].ang; items[i].pscale = 1;
+            items[i].palpha = items[i].alpha; items[i].done = true;
+          }
+          cursor = items.length;
+          renderFinal();
+        } else {
+          repaintAll();
+        }
+      }
+    });
+  }
+
+  boot();
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { resize(); }, 160);
+  });
+
+  // ---- skip / replay ---------------------------------------------------
+  document.getElementById('skip').addEventListener('click', function () {
+    if (finished) return;
+    finished = true;
+    finishAll();
+    onComplete();
+  });
+
+  document.getElementById('replay').addEventListener('click', function () {
+    document.getElementById('tagline').classList.remove('on');
+    document.getElementById('moreBtn').classList.remove('on');
+    document.getElementById('replay').classList.remove('on');
+    document.getElementById('skip').classList.remove('off');
+    wrap.classList.remove('done');
+    finished = false;
+    finalMode = false;
+    cursor = 0;
+    lastCount = -1;
+    for (var i = 0; i < items.length; i++) {
+      items[i].done = false;
+      items[i].palpha = 0;
+    }
+    repaintAll();
+    started = performance.now();
+  });
+
+  window.__roseDebug = false;
+  window.__roseCount = function () { return items.length; };
+})();
+
+/* =========================================================
+   PAGE FLOW
+   ========================================================= */
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage');
+  var birthday = document.getElementById('birthday');
+  var flash = document.getElementById('flash');
+  var going = false;
+
+  function split(el) {
+    var txt = el.textContent;
+    el.textContent = '';
+    var frag = document.createDocumentFragment();
+    var chars;
+    try {
+      chars = Array.from(new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(txt), function (s) { return s.segment; });
+    } catch (e) {
+      chars = Array.from(txt);
+    }
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      var s = document.createElement('span');
+      s.className = 'ch' + (ch === ' ' ? ' space' : '') + (ch.length > 2 ? ' emoji' : '');
+      s.textContent = ch === ' ' ? '\u00A0' : ch;
+      s.style.setProperty('--i', i);
+      frag.appendChild(s);
+    }
+    el.appendChild(frag);
+  }
+  document.querySelectorAll('[data-split]').forEach(split);
+
+  function openBirthday() {
+    if (going) return;
+    going = true;
+    flash.classList.add('go');
+    setTimeout(function () {
+      stage.classList.add('gone');
+      birthday.classList.add('on');
+      birthday.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('scrollable');
+      window.scrollTo(0, 0);
+      document.getElementById('hero').classList.add('on');
+      setTimeout(function () { document.getElementById('hero').classList.add('play'); }, 120);
+    }, 620);
+    setTimeout(function () { flash.classList.remove('go'); }, 1800);
+  }
+
+  document.getElementById('moreBtn').addEventListener('click', openBirthday);
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // photo lightbox
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      lbImg.src = fig.getAttribute('data-full');
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lb.classList.remove('on');
+  });
+
+  // letter background video: play only while the letter is on screen
+  var letterWrap = document.getElementById('letterWrap');
+  var letterBg = document.getElementById('letterBg');
+  var letterVideo = document.getElementById('letterVideo');
+  var lio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        letterBg.classList.add('on');
+        letterVideo.play().catch(function () {});
+      } else {
+        letterBg.classList.remove('on');
+        letterVideo.pause();
+      }
+    });
+  }, { threshold: 0.02 });
+  lio.observe(letterWrap);
+})();
+</script>
+</body>
+</html>
